@@ -6,6 +6,11 @@ country; people living in or near protected areas; overlap with Indigenous and
 community lands; the biodiversity, carbon and other contributions of nature inside and
 outside the network; and the gap between today's coverage and 30%.
 
+This is an experimental academic platform for non-commercial use. Several of its
+datasets (WDPA and OECMs, IUCN Red List ranges, Conservation International carbon,
+Global Fishing Watch) may be used only for non-commercial purposes. If someone asks
+about commercial use, say so and point them to the Notice page (`notice.html`).
+
 ## Datasets
 
 - **WDPA**, the World Database on Protected Areas (June 2026 edition, collection

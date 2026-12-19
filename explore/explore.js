@@ -217,14 +217,16 @@ export default {
             css: CSS,
         });
 
-        // The threatened species of a region, one row each. A species' name
+        // The species of a region, threatened only or all (the Species listed
+        // setting, given back as each row's scope), one row each. A species' name
         // chooses it as the subject; its link opens it on a page of its own.
         ctx.cardType('species-list', {
             render(el, card, rows, { escapeHtml: esc }) {
                 if (!rows?.length) {
-                    el.innerHTML = '<p class="report-card-empty">No threatened species has a range here.</p>';
+                    el.innerHTML = '<p class="report-card-empty">No species with a range map reaches here.</p>';
                     return;
                 }
+                const all = rows[0].scope === 'all';
                 const shown = Number(card.limit) || 15;
                 const counts = ['CR', 'EN', 'VU'].map(c => [c, rows.filter(r => r.cat === c).length]);
                 const only = rows.filter(r => Number(r.share) >= 0.995).length;
@@ -241,7 +243,12 @@ export default {
                     <td class="num">${pct(r.share)}</td></tr>`;
                 };
                 const draw = n => {
-                    el.innerHTML = `<p class="iucn-list-summary">${num(rows.length)} threatened species have part of their range here: ${counts.map(([c, k]) => `${num(k)} ${esc(CATEGORIES[c][0].toLowerCase())}`).join(', ')}. ${num(only)} of them are found nowhere else.</p>
+                    const threatened = counts.reduce((a, [, k]) => a + k, 0);
+                    const byCat = counts.map(([c, k]) => `${num(k)} ${esc(CATEGORIES[c][0].toLowerCase())}`).join(', ');
+                    const summary = all
+                        ? `${num(rows.length)} species have part of their range here. ${num(threatened)} of them are threatened: ${byCat}. ${num(only)} are found nowhere else.`
+                        : `${num(rows.length)} threatened species have part of their range here: ${byCat}. ${num(only)} of them are found nowhere else.`;
+                    el.innerHTML = `<p class="iucn-list-summary">${summary}</p>
                     <div class="report-table-wrap"><table class="report-table iucn-list"><thead><tr>
                         <th scope="col">Species</th><th scope="col"><abbr title="IUCN Red List category">Cat.</abbr></th><th scope="col" class="num" title="Area of the range in this area">km² here</th><th scope="col" class="num" title="Share of the species' whole range that lies in this area">Share</th>
                     </tr></thead><tbody>${rows.slice(0, n).map(row).join('')}</tbody></table></div>

@@ -1,5 +1,6 @@
--- Threatened species whose IUCN range overlaps the area: the area each
--- range covers in it, and the share of the species' whole range that lies there.
+-- Species whose IUCN range overlaps the area, threatened only or all as
+-- {{SPECIES}} sets: the area each range covers in it, and the share of the
+-- species' whole range that lies there.
 -- A range is matched at its own resolution (8, 6 or 5), against the area's
 -- cells summed to that resolution, so a coarse range counts only the part
 -- of each of its cells that lies in the area.
@@ -12,7 +13,7 @@ hits AS MATERIALIZED (
   SELECT DISTINCT i.id_no, i.native_res, CASE i.native_res WHEN 8 THEN i.h8 WHEN 6 THEN i.h6 ELSE i.h5 END AS cell
   FROM read_parquet('{{IUCN_HEX}}', hive_partitioning = true) i
   SEMI JOIN r5 ON i.h5 = r5.h5 AND i.h0 = r5.h0
-  WHERE i.presence IN ({{PRESENCE}}) AND i.origin IN (1, 2) AND i.latest_category_code IN ('CR', 'EN', 'VU')),
+  WHERE i.presence IN ({{PRESENCE}}) AND i.origin IN (1, 2) AND {{SPECIES_FILTER}}),
 inside AS MATERIALIZED (
   SELECT h.id_no, sum(coalesce(a8.km2, a6.km2, a5.km2)) AS km2
   FROM hits h
@@ -28,7 +29,7 @@ whole AS (
       AND i.id_no IN (SELECT id_no FROM inside)
       AND i.presence IN ({{PRESENCE}}) AND i.origin IN (1, 2))
   GROUP BY 1)
-SELECT n.id_no AS id, t.scientific_name AS name, coalesce(t.common_name_en, '') AS common,
+SELECT '{{SPECIES}}' AS scope, n.id_no AS id, t.scientific_name AS name, coalesce(t.common_name_en, '') AS common,
   t.latest_category_code AS cat, upper(t.class[1]) || lower(t.class[2:]) AS class,
   n.km2 AS area_km2, least(1, n.km2 / w.km2) AS share
 FROM inside n JOIN whole w USING (id_no)
