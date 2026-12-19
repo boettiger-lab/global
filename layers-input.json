@@ -1291,14 +1291,7 @@
             "label": "Species listed",
             "token": "SPECIES",
             "control": "segmented",
-            "when": {
-              "kind": [
-                "country",
-                "province",
-                "pa",
-                "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-              ]
-            },
+            "when": { "tab": "region", "not": { "kind": "region" } },
             "options": [
               {
                 "value": "threatened",
@@ -2076,14 +2069,7 @@
       "id": "area_protection",
       "label": "Protection",
       "color": "#5b8cc0",
-      "when": {
-        "kind": [
-          "region",
-          "country",
-          "province",
-          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-        ]
-      },
+      "when": { "tab": "region", "not": { "kind": "pa" } },
       "blurb": "How much of the area lies in protected areas and OECMs, against the 30% that Target 3 of the Global Biodiversity Framework sets for 2030.",
       "queries": {
         "protection": {
@@ -2173,14 +2159,7 @@
       "id": "area_species",
       "label": "Species",
       "color": "#c62828",
-      "when": {
-        "kind": [
-          "country",
-          "province",
-          "pa",
-          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-        ]
-      },
+      "when": { "tab": "region", "not": { "kind": "region" } },
       "blurb": "The species whose IUCN ranges reach into the area, threatened species only or all of them as the Species listed setting chooses. The share of range says how much of each species' whole range lies here, so a species with a high share depends on this place.",
       "queries": {
         "species": {
@@ -2200,15 +2179,7 @@
       "id": "area_people",
       "label": "People",
       "color": "#8e6bb8",
-      "when": {
-        "kind": [
-          "region",
-          "country",
-          "province",
-          "pa",
-          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-        ]
-      },
+      "when": { "tab": "region" },
       "blurb": "How many people live in the area, and how many of them live inside its protected areas and OECMs. The chart sets the people's shares beside the land's.",
       "queries": {
         "people": {
@@ -2303,14 +2274,7 @@
       "id": "area_ecosystems",
       "label": "Ecosystems",
       "color": "#2e7d32",
-      "when": {
-        "kind": [
-          "country",
-          "province",
-          "pa",
-          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-        ]
-      },
+      "when": { "tab": "region", "not": { "kind": "region" } },
       "blurb": "How well the area's protected areas represent its ecosystems. Target 3 asks for protection that is ecologically representative, so each ecoregion and each kind of land cover is shown with its own protected share.",
       "queries": {
         "ecoregions": {
@@ -2354,15 +2318,7 @@
       "id": "area_carbon",
       "label": "Carbon and pressures",
       "color": "#6d4c41",
-      "when": {
-        "kind": [
-          "region",
-          "country",
-          "province",
-          "pa",
-          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-        ]
-      },
+      "when": { "tab": "region" },
       "blurb": "How much of the area's irrecoverable carbon its protected areas hold, how much tree cover it has lost since 2001, and how far people have modified its land inside and outside protected areas.",
       "queries": {
         "carbon": {
@@ -2437,14 +2393,7 @@
           "title": "Human modification by protection",
           "category": "label",
           "format": "pct",
-          "when": {
-            "kind": [
-              "country",
-              "province",
-              "pa",
-              "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
-            ]
-          },
+          "when": { "tab": "region", "not": { "kind": "region" } },
           "series": [
             {
               "field": "y1990",
