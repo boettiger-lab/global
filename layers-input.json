@@ -1450,6 +1450,7 @@
       "id": "world",
       "label": "World",
       "kind_label": "Global",
+      "pick": { "map": "country" },
       "cells": "SELECT DISTINCT h0, h3_cell_to_parent(h8, 6) AS c FROM read_parquet('{{COUNTRIES_HEX}}', hive_partitioning = true)"
     },
     "kinds": [
@@ -1533,6 +1534,7 @@
           "url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa-june-2026.pmtiles",
           "source_layer": "wdpa-june-2026",
           "id_prop": "SITE_ID",
+        "area_prop": "GIS_AREA",
           "name_prop": "NAME_ENG"
         },
         "hint": "Search any of the 300,000 sites in the World Database on Protected Areas (June 2026) by name."
