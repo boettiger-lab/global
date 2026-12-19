@@ -38,6 +38,42 @@
     "docs": "/docs.html",
     "carbon": true
   },
+  "header": {
+    "nav": [
+      {
+        "label": "About",
+        "href": "/docs.html",
+        "icon": "info"
+      },
+      {
+        "label": "Notice",
+        "href": "notice.html",
+        "icon": "info"
+      },
+      {
+        "label": "Data",
+        "href": "#data",
+        "icon": "database",
+        "external": false
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/boettiger-lab/global",
+        "icon": "github"
+      },
+      {
+        "label": "Carbon",
+        "href": "https://carbon-api.nrp-nautilus.io/",
+        "icon": "leaf"
+      },
+      {
+        "label": "Contact us",
+        "href": "mailto:dse@berkeley.edu",
+        "icon": "mail",
+        "external": false
+      }
+    ]
+  },
   "collections": [
     {
       "collection_id": "wdpa",
@@ -1167,6 +1203,36 @@
             ]
           },
           {
+            "id": "species_scope",
+            "label": "Species listed",
+            "token": "SPECIES",
+            "control": "segmented",
+            "when": {
+              "kind": [
+                "country",
+                "province",
+                "pa",
+                "area"
+              ]
+            },
+            "options": [
+              {
+                "value": "threatened",
+                "label": "Threatened",
+                "tokens": {
+                  "SPECIES_FILTER": "i.latest_category_code IN ('CR', 'EN', 'VU')"
+                }
+              },
+              {
+                "value": "all",
+                "label": "All",
+                "tokens": {
+                  "SPECIES_FILTER": "TRUE"
+                }
+              }
+            ]
+          },
+          {
             "id": "counted",
             "label": "Protection counted",
             "token": "COUNTED",
@@ -1319,6 +1385,9 @@
           "climate": "s3://public-bioclimate/chelsa-2-1"
         }
       }
+    },
+    {
+      "url": "explore/notice.js"
     }
   ],
   "export": true,
@@ -1996,7 +2065,7 @@
     },
     {
       "id": "area_species",
-      "label": "Threatened species",
+      "label": "Species",
       "color": "#c62828",
       "when": {
         "kind": [
@@ -2006,7 +2075,7 @@
           "area"
         ]
       },
-      "blurb": "The threatened species whose IUCN ranges reach into the area. The share of range says how much of each species' whole range lies here, so a species with a high share depends on this place.",
+      "blurb": "The species whose IUCN ranges reach into the area, threatened species only or all of them as the Species listed setting chooses. The share of range says how much of each species' whole range lies here, so a species with a high share depends on this place.",
       "queries": {
         "species": {
           "file": "explore/region/species.sql"
@@ -2019,7 +2088,7 @@
           "limit": 15
         }
       ],
-      "method": "Species are those the IUCN Red List (2025) assesses as critically endangered, endangered or vulnerable, with a range map. Their ranges count where the species is extant, probably extant or possibly extant (as the Range control sets) and native or reintroduced. Each range is matched at its own H3 resolution (8, 6 or 5) to the area's land cells, so a coarse range counts only the land of the area inside its cells. The share of range divides that area by the area of the species' whole range at the same resolution. Choose a species to see its own sections. This section is not computed for the World."
+      "method": "Species are those with an IUCN Red List (2025) range map. Threatened species are those assessed as critically endangered, endangered or vulnerable; All lists every assessed species, including those that are data deficient or not yet assessed. Their ranges count where the species is extant, probably extant or possibly extant (as the Range control sets) and native or reintroduced. Each range is matched at its own H3 resolution (8, 6 or 5) to the area's land cells, so a coarse range counts only the land of the area inside its cells. The share of range divides that area by the area of the species' whole range at the same resolution. Choose a species to see its own sections. This section is not computed for the World."
     },
     {
       "id": "area_people",
