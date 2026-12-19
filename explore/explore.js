@@ -183,11 +183,6 @@ export default {
     setup(ctx, options = {}) {
         const paths = options.paths || {};
 
-        // The resolution of the region's cells: the World's are resolution 6,
-        // which keeps its queries to about half a minute; every other kind's
-        // are resolution 8.
-        ctx.reportToken('RES', ({ subject }) => (subject?.kind === 'region' ? '6' : '8'));
-
         // The species' photo, names, Red List category and Wikipedia summary.
         ctx.cardType('species-card', {
             async load({ subject }) {

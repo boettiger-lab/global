@@ -1212,7 +1212,7 @@
                 "country",
                 "province",
                 "pa",
-                "area"
+                "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
               ]
             },
             "options": [
@@ -1441,6 +1441,13 @@
           "country",
           "province",
           "pa",
+          "oecm",
+          "indigenous",
+          "ramsar",
+          "basin",
+          "ecoregion",
+          "marine_ecoregion",
+          "eez",
           "area"
         ],
         "region": true
@@ -1451,8 +1458,10 @@
       "label": "World",
       "kind_label": "Global",
       "pick": { "map": "country" },
+      "res": 6,
       "cells": "SELECT DISTINCT h0, h3_cell_to_parent(h8, 6) AS c FROM read_parquet('{{COUNTRIES_HEX}}', hive_partitioning = true)"
     },
+    "layer_cells": "SELECT DISTINCT h0, h3_cell_to_parent({{H3_COLUMN}}, {{RES}}) AS c FROM read_parquet('{{HEX}}', hive_partitioning = true) WHERE {{ID_FILTER}}",
     "kinds": [
       {
         "id": "species",
@@ -1474,6 +1483,7 @@
         ],
         "list": "SELECT country AS id, name_en AS name, bbox.xmin AS xmin, bbox.ymin AS ymin, bbox.xmax AS xmax, bbox.ymax AS ymax\nFROM read_parquet('{{COUNTRIES}}') WHERE is_land ORDER BY name_en",
         "cells": "SELECT DISTINCT h0, h8 AS c FROM read_parquet('{{COUNTRIES_HEX}}', hive_partitioning = true) WHERE country = '{{ID}}'",
+        "res": 8,
         "boundary": {
           "url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/countries.pmtiles",
           "source_layer": "countries",
@@ -1502,6 +1512,7 @@
         "search": "SELECT r.region AS id, any_value(r.name_en) AS name, concat_ws(' · ', any_value(r.name_en), any_value(c.name_en)) AS label,\n  min(r.bbox.xmin) AS xmin, min(r.bbox.ymin) AS ymin, max(r.bbox.xmax) AS xmax, max(r.bbox.ymax) AS ymax\nFROM read_parquet('{{PROVINCES}}') r LEFT JOIN (SELECT country, name_en FROM read_parquet('{{COUNTRIES}}') WHERE is_land) c USING (country)\nWHERE r.is_land AND (r.name_en ILIKE '%{{QUERY}}%' OR c.name_en ILIKE '%{{QUERY}}%' OR r.region = upper('{{QUERY}}'))\nGROUP BY r.region\nORDER BY (lower(any_value(r.name_en)) = lower('{{QUERY}}')) DESC, (any_value(r.name_en) ILIKE '{{QUERY}}%') DESC, any_value(r.name_en)\nLIMIT 12",
         "lookup": "SELECT r.region AS id, any_value(r.name_en) AS name, concat_ws(' · ', any_value(r.name_en), any_value(c.name_en)) AS label,\n  min(r.bbox.xmin) AS xmin, min(r.bbox.ymin) AS ymin, max(r.bbox.xmax) AS xmax, max(r.bbox.ymax) AS ymax\nFROM read_parquet('{{PROVINCES}}') r LEFT JOIN (SELECT country, name_en FROM read_parquet('{{COUNTRIES}}') WHERE is_land) c USING (country)\nWHERE r.is_land AND r.region = '{{ID}}' GROUP BY r.region",
         "cells": "SELECT DISTINCT h0, h8 AS c FROM read_parquet('{{PROVINCES_HEX}}', hive_partitioning = true) WHERE region = '{{ID}}'",
+        "res": 8,
         "boundary": {
           "url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/regions.pmtiles",
           "source_layer": "regions",
@@ -1530,6 +1541,7 @@
         "search": "SELECT SITE_ID AS id, any_value(NAME_ENG) AS name, concat_ws(' · ', any_value(NAME_ENG), any_value(DESIG_ENG), any_value(ISO3)) AS label,\n  min(bbox.xmin) AS xmin, min(bbox.ymin) AS ymin, max(bbox.xmax) AS xmax, max(bbox.ymax) AS ymax\nFROM read_parquet('{{WDPA}}')\nWHERE {{WDPA_COUNTED}} AND (NAME_ENG ILIKE '%{{QUERY}}%' OR NAME ILIKE '%{{QUERY}}%')\nGROUP BY SITE_ID\nORDER BY (lower(any_value(NAME_ENG)) = lower('{{QUERY}}')) DESC, (any_value(NAME_ENG) ILIKE '{{QUERY}}%') DESC, max(GIS_AREA) DESC\nLIMIT 12",
         "lookup": "SELECT SITE_ID AS id, any_value(NAME_ENG) AS name, concat_ws(' · ', any_value(NAME_ENG), any_value(DESIG_ENG), any_value(ISO3)) AS label,\n  min(bbox.xmin) AS xmin, min(bbox.ymin) AS ymin, max(bbox.xmax) AS xmax, max(bbox.ymax) AS ymax\nFROM read_parquet('{{WDPA}}') WHERE SITE_ID = TRY_CAST('{{ID}}' AS INTEGER) GROUP BY SITE_ID",
         "cells": "SELECT DISTINCT h0, h8 AS c FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true) WHERE SITE_ID = TRY_CAST('{{ID}}' AS INTEGER)",
+        "res": 8,
         "boundary": {
           "url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa-june-2026.pmtiles",
           "source_layer": "wdpa-june-2026",
@@ -1539,6 +1551,13 @@
         },
         "hint": "Search any of the 300,000 sites in the World Database on Protected Areas (June 2026) by name."
       },
+      {"id": "oecm", "label": "OECMs", "singular": "OECM", "plural": "OECMs", "layer": "wdoecm-may-2026/wdoecm-pmtiles", "id_prop": "SITE_ID", "name": "{NAME_ENG}", "cells": {"asset": "wdoecm-hex", "column": "SITE_ID"}, "res": 8, "hint": "Click an OECM on the map: other effective area-based conservation measures from WD-OECM (May 2026)."},
+      {"id": "indigenous", "label": "Indigenous lands", "singular": "Indigenous or community land", "plural": "Indigenous and community lands", "layer": "landmark-iplc-poly/iplc-poly-pmtiles", "id_prop": "OGC_FID", "name": "{name}", "cells": {"asset": "iplc-poly-hex", "column": "OGC_FID"}, "res": 8, "hint": "Click an Indigenous or community land on the map, from LandMark."},
+      {"id": "ramsar", "label": "Ramsar sites", "singular": "Ramsar site", "plural": "Ramsar sites", "layer": "wetlands-ramsar/ramsar-pmtiles", "id_prop": "ramsarid", "name": "{Site name}", "cells": {"asset": "ramsar-hex", "column": "ramsarid"}, "res": 8, "hint": "Click a Ramsar wetland of international importance on the map."},
+      {"id": "basin", "label": "Basins", "singular": "Basin", "plural": "Basins", "layer": "hydrobasins-v1c/unified-pmtiles", "id_prop": "HYBAS_ID", "name": "Basin {HYBAS_ID}", "cells": {"asset": "levels-h6-hex", "column": "HYBAS_ID"}, "hint": "Click a level 6 basin from HydroBASINS on the map. Its cells are resolution 6, so small basins are approximate."},
+      {"id": "ecoregion", "label": "Ecoregions", "singular": "Ecoregion", "plural": "Ecoregions", "layer": "wwf-ecoregions-2017/ecoregion-pmtiles", "id_prop": "ECO_ID", "name": "{ECO_NAME}", "cells": {"asset": "ecoregion-hex", "column": "ECO_ID"}, "hint": "Click a terrestrial ecoregion on the map, from RESOLVE Ecoregions 2017."},
+      {"id": "marine_ecoregion", "label": "Marine ecoregions", "singular": "Marine ecoregion", "plural": "Marine ecoregions", "layer": "high-seas/meow/ecoregions-pmtiles", "id_prop": "ECO_CODE", "name": "{ECOREGION}", "cells": {"asset": "ecoregions-hex", "column": "ECO_CODE"}, "hint": "Click a marine ecoregion on the map, from Marine Ecoregions of the World."},
+      {"id": "eez", "label": "EEZs", "singular": "Exclusive economic zone", "plural": "Exclusive economic zones", "layer": "high-seas/iho/eez-pmtiles", "id_prop": "MRGID_EEZ", "name": "{GEONAME}", "cells": {"asset": "eez-hex", "column": "MRGID_EEZ"}, "hint": "Click an exclusive economic zone on the map, from Marine Regions."},
       {
         "id": "area",
         "label": "Your area",
@@ -1548,7 +1567,8 @@
           "draw",
           "upload"
         ],
-        "cells": "SELECT DISTINCT h0, h8 AS c FROM ({{SHAPE}})"
+        "cells": "SELECT DISTINCT h0, h8 AS c FROM ({{SHAPE}})",
+        "res": 8
       }
     ]
   },
@@ -1977,10 +1997,10 @@
           "region",
           "country",
           "province",
-          "area"
+          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
         ]
       },
-      "blurb": "How much of the area's land lies in protected areas and OECMs, against the 30% that Target 3 of the Global Biodiversity Framework sets for 2030.",
+      "blurb": "How much of the area lies in protected areas and OECMs, against the 30% that Target 3 of the Global Biodiversity Framework sets for 2030.",
       "queries": {
         "protection": {
           "file": "explore/region/protection.sql"
@@ -1994,7 +2014,7 @@
           "type": "number",
           "query": "protection",
           "field": "area_km2",
-          "label": "Land area",
+          "label": "Area",
           "format": "km2"
         },
         {
@@ -2021,7 +2041,7 @@
         {
           "type": "bar",
           "query": "protection",
-          "title": "Land by protection",
+          "title": "Area by protection",
           "category": "label",
           "format": "pct",
           "stacked": true,
@@ -2051,7 +2071,7 @@
         {
           "type": "bar",
           "query": "by_category",
-          "title": "Land by IUCN management category",
+          "title": "Area by IUCN management category",
           "category": "category",
           "format": "pct",
           "series": [
@@ -2063,7 +2083,7 @@
           ]
         }
       ],
-      "method": "Shares are of the area's land: Overture Maps divisions (February 2026) on H3 resolution 8 cells of about 0.7 km², or resolution 6 cells of about 36 km² for the World, whose coastal cells take in some sea. Protected areas are WDPA sites (June 2026) that are not proposed and not UNESCO-MAB biosphere reserves, as for a species. They are counted on resolution 9 cells, each weighted by the largest share of it any site covers, so overlapping sites count once. Strict protection is IUCN categories Ia, Ib and II. OECMs count only with \"Protected areas and OECMs\" chosen, and only where no protected area is. Each cell counts once in the category chart, at the strictest category that covers it."
+      "method": "Shares are of the area's cells. Countries and provinces are the land of Overture Maps divisions (February 2026) on H3 resolution 8 cells of about 0.7 km², and the World is resolution 6 cells of about 36 km², whose coastal cells take in some sea. A region chosen from a map layer uses that layer's own cells, so an EEZ or a marine ecoregion is mostly sea and a basin is resolution 6 cells. Protected areas are WDPA sites (June 2026) that are not proposed and not UNESCO-MAB biosphere reserves, as for a species. They are counted on resolution 9 cells, each weighted by the largest share of it any site covers, so overlapping sites count once. Strict protection is IUCN categories Ia, Ib and II. OECMs count only with \"Protected areas and OECMs\" chosen, and only where no protected area is. Each cell counts once in the category chart, at the strictest category that covers it."
     },
     {
       "id": "area_species",
@@ -2074,7 +2094,7 @@
           "country",
           "province",
           "pa",
-          "area"
+          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
         ]
       },
       "blurb": "The species whose IUCN ranges reach into the area, threatened species only or all of them as the Species listed setting chooses. The share of range says how much of each species' whole range lies here, so a species with a high share depends on this place.",
@@ -2102,7 +2122,7 @@
           "country",
           "province",
           "pa",
-          "area"
+          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
         ]
       },
       "blurb": "How many people live in the area, and how many of them live inside its protected areas and OECMs. The chart sets the people's shares beside the land's.",
@@ -2204,7 +2224,7 @@
           "country",
           "province",
           "pa",
-          "area"
+          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
         ]
       },
       "blurb": "How well the area's protected areas represent its ecosystems. Target 3 asks for protection that is ecologically representative, so each ecoregion and each kind of land cover is shown with its own protected share.",
@@ -2256,7 +2276,7 @@
           "country",
           "province",
           "pa",
-          "area"
+          "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
         ]
       },
       "blurb": "How much of the area's irrecoverable carbon its protected areas hold, how much tree cover it has lost since 2001, and how far people have modified its land inside and outside protected areas.",
@@ -2338,7 +2358,7 @@
               "country",
               "province",
               "pa",
-              "area"
+              "area", "oecm", "indigenous", "ramsar", "basin", "ecoregion", "marine_ecoregion", "eez"
             ]
           },
           "series": [
