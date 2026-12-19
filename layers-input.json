@@ -502,10 +502,17 @@
       "assets": [
         {
           "id": "globio-msa-2015-overall-cog",
-          "display_name": "Overall MSA — 2015 baseline",
+          "display_name": "Overall MSA 2015 baseline",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Overall MSA",
+          "versions": [
+            {
+              "label": "2015 baseline",
+              "asset_id": "globio-msa-2015-overall-cog"
+            }
+          ]
         }
       ]
     },
@@ -515,10 +522,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp1rcp26-2050-overall-cog",
-          "display_name": "Overall MSA — 2050 Sustainability (SSP1×RCP2.6)",
+          "display_name": "Overall MSA 2050 SSP1 sustainability",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Overall MSA",
+          "versions": [
+            {
+              "label": "2050 SSP1 sustainability",
+              "asset_id": "globio-msa-ssp1rcp26-2050-overall-cog"
+            }
+          ]
         }
       ]
     },
@@ -528,10 +542,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp3rcp60-2050-overall-cog",
-          "display_name": "Overall MSA — 2050 Regional Rivalry (SSP3×RCP6.0)",
+          "display_name": "Overall MSA 2050 SSP3 regional rivalry",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Overall MSA",
+          "versions": [
+            {
+              "label": "2050 SSP3 regional rivalry",
+              "asset_id": "globio-msa-ssp3rcp60-2050-overall-cog"
+            }
+          ]
         }
       ]
     },
@@ -541,10 +562,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp5rcp85-2050-overall-cog",
-          "display_name": "Overall MSA — 2050 Fossil-fuelled (SSP5×RCP8.5)",
+          "display_name": "Overall MSA 2050 SSP5 fossil-fuelled development",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Overall MSA",
+          "versions": [
+            {
+              "label": "2050 SSP5 fossil-fuelled development",
+              "asset_id": "globio-msa-ssp5rcp85-2050-overall-cog"
+            }
+          ]
         }
       ]
     },
@@ -554,10 +582,17 @@
       "assets": [
         {
           "id": "globio-msa-2015-plants-cog",
-          "display_name": "Plants MSA — 2015 baseline",
+          "display_name": "Plants MSA 2015 baseline",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Plants MSA",
+          "versions": [
+            {
+              "label": "2015 baseline",
+              "asset_id": "globio-msa-2015-plants-cog"
+            }
+          ]
         }
       ]
     },
@@ -567,10 +602,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp1rcp26-2050-plants-cog",
-          "display_name": "Plants MSA — 2050 Sustainability (SSP1×RCP2.6)",
+          "display_name": "Plants MSA 2050 SSP1 sustainability",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Plants MSA",
+          "versions": [
+            {
+              "label": "2050 SSP1 sustainability",
+              "asset_id": "globio-msa-ssp1rcp26-2050-plants-cog"
+            }
+          ]
         }
       ]
     },
@@ -580,10 +622,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp3rcp60-2050-plants-cog",
-          "display_name": "Plants MSA — 2050 Regional Rivalry (SSP3×RCP6.0)",
+          "display_name": "Plants MSA 2050 SSP3 regional rivalry",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Plants MSA",
+          "versions": [
+            {
+              "label": "2050 SSP3 regional rivalry",
+              "asset_id": "globio-msa-ssp3rcp60-2050-plants-cog"
+            }
+          ]
         }
       ]
     },
@@ -593,10 +642,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp5rcp85-2050-plants-cog",
-          "display_name": "Plants MSA — 2050 Fossil-fuelled (SSP5×RCP8.5)",
+          "display_name": "Plants MSA 2050 SSP5 fossil-fuelled development",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Plants MSA",
+          "versions": [
+            {
+              "label": "2050 SSP5 fossil-fuelled development",
+              "asset_id": "globio-msa-ssp5rcp85-2050-plants-cog"
+            }
+          ]
         }
       ]
     },
@@ -606,10 +662,17 @@
       "assets": [
         {
           "id": "globio-msa-2015-wbvert-cog",
-          "display_name": "Warm-blooded Vertebrates MSA — 2015 baseline",
+          "display_name": "Warm-blooded vertebrate MSA 2015 baseline",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Warm-blooded vertebrate MSA",
+          "versions": [
+            {
+              "label": "2015 baseline",
+              "asset_id": "globio-msa-2015-wbvert-cog"
+            }
+          ]
         }
       ]
     },
@@ -619,10 +682,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp1rcp26-2050-wbvert-cog",
-          "display_name": "Warm-blooded Vertebrates MSA — 2050 Sustainability (SSP1×RCP2.6)",
+          "display_name": "Warm-blooded vertebrate MSA 2050 SSP1 sustainability",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Warm-blooded vertebrate MSA",
+          "versions": [
+            {
+              "label": "2050 SSP1 sustainability",
+              "asset_id": "globio-msa-ssp1rcp26-2050-wbvert-cog"
+            }
+          ]
         }
       ]
     },
@@ -632,10 +702,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp3rcp60-2050-wbvert-cog",
-          "display_name": "Warm-blooded Vertebrates MSA — 2050 Regional Rivalry (SSP3×RCP6.0)",
+          "display_name": "Warm-blooded vertebrate MSA 2050 SSP3 regional rivalry",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Warm-blooded vertebrate MSA",
+          "versions": [
+            {
+              "label": "2050 SSP3 regional rivalry",
+              "asset_id": "globio-msa-ssp3rcp60-2050-wbvert-cog"
+            }
+          ]
         }
       ]
     },
@@ -645,10 +722,17 @@
       "assets": [
         {
           "id": "globio-msa-ssp5rcp85-2050-wbvert-cog",
-          "display_name": "Warm-blooded Vertebrates MSA — 2050 Fossil-fuelled (SSP5×RCP8.5)",
+          "display_name": "Warm-blooded vertebrate MSA 2050 SSP5 fossil-fuelled development",
           "group": "Biodiversity Intactness (GLOBIO MSA)",
           "visible": false,
-          "legend_label": "MSA (0 = degraded, 1 = intact)"
+          "legend_label": "MSA (0 = degraded, 1 = intact)",
+          "toggle_group": "Warm-blooded vertebrate MSA",
+          "versions": [
+            {
+              "label": "2050 SSP5 fossil-fuelled development",
+              "asset_id": "globio-msa-ssp5rcp85-2050-wbvert-cog"
+            }
+          ]
         }
       ]
     },
