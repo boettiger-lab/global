@@ -76,8 +76,8 @@
   },
   "collections": [
     {
-      "collection_id": "wdpa",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa/stac-collection.json",
+      "collection_id": "wdpa/wdpa",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa/collection.json",
       "assets": [
         {
           "id": "wdpa-pmtiles",
@@ -96,8 +96,8 @@
       ]
     },
     {
-      "collection_id": "wdoecm-may-2026",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdoecm-may-2026/stac-collection.json",
+      "collection_id": "wdpa/wdoecm-may-2026",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdoecm-may-2026/collection.json",
       "assets": [
         {
           "id": "wdoecm-pmtiles",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "collection_id": "ebsa-2023",
+      "collection_id": "high-seas/ebsa-2023",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json",
       "assets": [
         {
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "collection_id": "mpa-candidates",
+      "collection_id": "high-seas/mpa-candidates",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/mpa-candidates/collection.json",
       "assets": [
         {
@@ -151,8 +151,8 @@
       ]
     },
     {
-      "collection_id": "landmark-iplc-poly",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/landmark/iplc-poly-stac.json",
+      "collection_id": "indigenous/landmark/iplc-poly",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/landmark/iplc-poly/collection.json",
       "assets": [
         {
           "id": "iplc-poly-pmtiles",
@@ -170,8 +170,8 @@
       ]
     },
     {
-      "collection_id": "icca-registry-polygon",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-icca/icca-registry/icca-polygon/stac-collection.json",
+      "collection_id": "icca/icca-registry/icca-polygon",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-icca/icca-registry/icca-polygon/collection.json",
       "assets": [
         {
           "id": "icca-polygon-pmtiles",
@@ -191,8 +191,8 @@
       ]
     },
     {
-      "collection_id": "icca-registry-point",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-icca/icca-registry/icca-point/stac-collection.json",
+      "collection_id": "icca/icca-registry/icca-point",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-icca/icca-registry/icca-point/collection.json",
       "assets": [
         {
           "id": "icca-point-pmtiles",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "collection_id": "landmark-indicative-poly",
+      "collection_id": "indigenous/landmark/indicative-poly",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/landmark/indicative-poly/collection.json",
       "assets": [
         {
@@ -232,8 +232,8 @@
       ]
     },
     {
-      "collection_id": "wwf-ecoregions-2017",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ecoregion/wwf-ecoregions-2017/stac-collection.json",
+      "collection_id": "ecoregion/wwf-ecoregions-2017",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ecoregion/wwf-ecoregions-2017/collection.json",
       "assets": [
         {
           "id": "ecoregion-pmtiles",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "collection_id": "iucn-species-richness",
+      "collection_id": "iucn",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/collection.json",
       "assets": [
         {
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "collection_id": "lumbierres-habitat-2021",
+      "collection_id": "iucn/lumbierres-habitat-2021",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/lumbierres-habitat-2021/collection.json",
       "assets": [
         {
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "collection_id": "meow",
+      "collection_id": "high-seas/meow",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/meow/collection.json",
       "assets": [
         {
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "collection_id": "longhurst",
+      "collection_id": "high-seas/longhurst",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/longhurst/collection.json",
       "assets": [
         {
@@ -383,8 +383,8 @@
       ]
     },
     {
-      "collection_id": "ncp-biodiversity-indicators",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ncp/biodiversity-indicators/stac-collection.json",
+      "collection_id": "ncp/biodiversity-indicators",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ncp/biodiversity-indicators/collection.json",
       "assets": [
         {
           "id": "ncp-biod-nathab-cog",
@@ -399,8 +399,8 @@
       ]
     },
     {
-      "collection_id": "irrecoverable-carbon",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-carbon/stac-collection.json",
+      "collection_id": "carbon",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-carbon/collection.json",
       "assets": [
         {
           "id": "v2-irrecoverable-2024-cog",
@@ -478,7 +478,7 @@
       ]
     },
     {
-      "collection_id": "tree-cover-loss",
+      "collection_id": "forest-change/tree-cover-loss",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-forest-change/tree-cover-loss/collection.json",
       "assets": [
         {
@@ -497,8 +497,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-2015-overall",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-overall/stac-collection.json",
+      "collection_id": "globio/globio-msa-2015-overall",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-overall/collection.json",
       "assets": [
         {
           "id": "globio-msa-2015-overall-cog",
@@ -517,8 +517,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp1rcp26-2050-overall",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp1rcp26-2050-overall/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp1rcp26-2050-overall",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp1rcp26-2050-overall/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp1rcp26-2050-overall-cog",
@@ -537,8 +537,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp3rcp60-2050-overall",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp3rcp60-2050-overall/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp3rcp60-2050-overall",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp3rcp60-2050-overall/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp3rcp60-2050-overall-cog",
@@ -557,8 +557,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp5rcp85-2050-overall",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp5rcp85-2050-overall/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp5rcp85-2050-overall",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp5rcp85-2050-overall/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp5rcp85-2050-overall-cog",
@@ -577,8 +577,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-2015-plants",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-plants/stac-collection.json",
+      "collection_id": "globio/globio-msa-2015-plants",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-plants/collection.json",
       "assets": [
         {
           "id": "globio-msa-2015-plants-cog",
@@ -597,8 +597,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp1rcp26-2050-plants",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp1rcp26-2050-plants/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp1rcp26-2050-plants",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp1rcp26-2050-plants/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp1rcp26-2050-plants-cog",
@@ -617,8 +617,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp3rcp60-2050-plants",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp3rcp60-2050-plants/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp3rcp60-2050-plants",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp3rcp60-2050-plants/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp3rcp60-2050-plants-cog",
@@ -637,8 +637,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp5rcp85-2050-plants",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp5rcp85-2050-plants/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp5rcp85-2050-plants",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp5rcp85-2050-plants/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp5rcp85-2050-plants-cog",
@@ -657,8 +657,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-2015-wbvert",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-wbvert/stac-collection.json",
+      "collection_id": "globio/globio-msa-2015-wbvert",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-wbvert/collection.json",
       "assets": [
         {
           "id": "globio-msa-2015-wbvert-cog",
@@ -677,8 +677,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp1rcp26-2050-wbvert",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp1rcp26-2050-wbvert/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp1rcp26-2050-wbvert",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp1rcp26-2050-wbvert/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp1rcp26-2050-wbvert-cog",
@@ -697,8 +697,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp3rcp60-2050-wbvert",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp3rcp60-2050-wbvert/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp3rcp60-2050-wbvert",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp3rcp60-2050-wbvert/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp3rcp60-2050-wbvert-cog",
@@ -717,8 +717,8 @@
       ]
     },
     {
-      "collection_id": "globio-msa-ssp5rcp85-2050-wbvert",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp5rcp85-2050-wbvert/stac-collection.json",
+      "collection_id": "globio/globio-msa-ssp5rcp85-2050-wbvert",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-ssp5rcp85-2050-wbvert/collection.json",
       "assets": [
         {
           "id": "globio-msa-ssp5rcp85-2050-wbvert-cog",
@@ -737,8 +737,8 @@
       ]
     },
     {
-      "collection_id": "ghs-pop-2020",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-population/ghs-pop-2020/stac-collection.json",
+      "collection_id": "population/ghs-pop-2020",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-population/ghs-pop-2020/collection.json",
       "assets": [
         {
           "id": "ghs-pop-2020-cog",
@@ -750,8 +750,8 @@
       ]
     },
     {
-      "collection_id": "cgls-lc100-2019",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/cgls-lc100-2019/stac-collection.json",
+      "collection_id": "land-cover/cgls-lc100-2019",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/cgls-lc100-2019/collection.json",
       "assets": [
         {
           "id": "cgls-lc100-2019-cog",
@@ -763,8 +763,8 @@
       ]
     },
     {
-      "collection_id": "wetlands-ramsar",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/ramsar/stac-collection.json",
+      "collection_id": "wetlands/ramsar",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/ramsar/collection.json",
       "assets": [
         {
           "id": "ramsar-pmtiles",
@@ -782,8 +782,8 @@
       ]
     },
     {
-      "collection_id": "hydrobasins-v1c",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-hydrobasins/stac-collection.json",
+      "collection_id": "hydrobasins",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-hydrobasins/collection.json",
       "assets": [
         {
           "id": "unified-pmtiles",
@@ -819,7 +819,7 @@
       ]
     },
     {
-      "collection_id": "glwd",
+      "collection_id": "wetlands/glwd",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/glwd/collection.json",
       "assets": [
         {
@@ -831,7 +831,7 @@
       ]
     },
     {
-      "collection_id": "iho",
+      "collection_id": "high-seas/iho",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/iho/collection.json",
       "assets": [
         {
@@ -858,7 +858,7 @@
       ]
     },
     {
-      "collection_id": "ecs",
+      "collection_id": "high-seas/ecs",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ecs/collection.json",
       "assets": [
         {
@@ -875,7 +875,7 @@
       ]
     },
     {
-      "collection_id": "rfmo",
+      "collection_id": "high-seas/rfmo",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/rfmo/collection.json",
       "assets": [
         {
@@ -902,7 +902,7 @@
       ]
     },
     {
-      "collection_id": "global-mangrove-watch",
+      "collection_id": "wetlands/global-mangrove-watch-v4-1-12",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/global-mangrove-watch-v4-1-12/collection.json",
       "assets": [
         {
@@ -957,7 +957,7 @@
       ]
     },
     {
-      "collection_id": "unep-wcmc-coral-reefs",
+      "collection_id": "coral-reefs/unep-wcmc-coral-reefs/polygons",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reefs/unep-wcmc-coral-reefs/polygons/collection.json",
       "assets": [
         {
@@ -974,7 +974,7 @@
       ]
     },
     {
-      "collection_id": "unep-wcmc-seagrass",
+      "collection_id": "seagrass/unep-wcmc-seagrass/polygons",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-seagrass/unep-wcmc-seagrass/polygons/collection.json",
       "assets": [
         {
@@ -991,7 +991,7 @@
       ]
     },
     {
-      "collection_id": "seagrass-peng-2026",
+      "collection_id": "coastal/seagrass-peng-2026",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-coastal/seagrass-peng-2026/collection.json",
       "assets": [
         {
@@ -1014,7 +1014,7 @@
       ]
     },
     {
-      "collection_id": "tidal-marsh-2020",
+      "collection_id": "coastal/tidal-marsh-2020",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-coastal/tidal-marsh-2020/collection.json",
       "assets": [
         {
@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "collection_id": "tidal-wetland-change",
+      "collection_id": "coastal/tidal-wetland-change-v1-0-1",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-coastal/tidal-wetland-change-v1-0-1/collection.json",
       "assets": [
         {
@@ -1069,7 +1069,7 @@
       ]
     },
     {
-      "collection_id": "gfw-fishing-effort",
+      "collection_id": "gfw",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-gfw/collection.json",
       "assets": [
         {
@@ -1137,7 +1137,7 @@
       ]
     },
     {
-      "collection_id": "ship-density",
+      "collection_id": "high-seas/ship-density",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ship-density/collection.json",
       "assets": [
         {
@@ -1177,7 +1177,7 @@
       ]
     },
     {
-      "collection_id": "pesticide-risk",
+      "collection_id": "pesticides/tang-2021",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-pesticides/tang-2021/collection.json",
       "assets": [
         {
@@ -1189,8 +1189,8 @@
       ]
     },
     {
-      "collection_id": "overture-divisions-countries-2026-02-18",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/countries/stac-collection.json",
+      "collection_id": "overturemaps/2026-02-18.0/countries",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/countries/collection.json",
       "group": {
         "name": "Administrative Boundaries",
         "collapsed": true
@@ -1204,8 +1204,8 @@
       ]
     },
     {
-      "collection_id": "overture-divisions-regions-2026-02-18",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/regions/stac-collection.json",
+      "collection_id": "overturemaps/2026-02-18.0/regions",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/regions/collection.json",
       "group": {
         "name": "Administrative Boundaries",
         "collapsed": true
@@ -1219,27 +1219,27 @@
       ]
     },
     {
-      "collection_id": "iucn-ranges-2025",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/iucn-ranges-2025/stac-collection.json",
+      "collection_id": "iucn/iucn-ranges-2025",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/iucn-ranges-2025/collection.json",
       "assets": []
     },
     {
-      "collection_id": "iucn-taxonomy-2025",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/taxonomy/stac-collection.json",
+      "collection_id": "iucn/taxonomy",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/taxonomy/collection.json",
       "assets": []
     },
     {
-      "collection_id": "gbif-derived",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-gbif/stac-collection.json",
+      "collection_id": "gbif",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-gbif/collection.json",
       "assets": []
     },
     {
-      "collection_id": "inaturalist-ranges",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-inat/stac-collection.json",
+      "collection_id": "inat",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-inat/collection.json",
       "assets": []
     },
     {
-      "collection_id": "cpi",
+      "collection_id": "governance/cpi",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-governance/cpi/collection.json",
       "assets": []
     }
@@ -1628,13 +1628,13 @@
         },
         "hint": "Search any of the 300,000 sites in the World Database on Protected Areas (June 2026) by name."
       },
-      {"id": "oecm", "label": "OECMs", "singular": "OECM", "plural": "OECMs", "layer": "wdoecm-may-2026/wdoecm-pmtiles", "id_prop": "SITE_ID", "name": "{NAME_ENG}", "cells": {"asset": "wdoecm-hex", "column": "SITE_ID"}, "res": 8, "hint": "Click an OECM on the map: other effective area-based conservation measures from WD-OECM (May 2026)."},
-      {"id": "indigenous", "label": "Indigenous lands", "singular": "Indigenous or community land", "plural": "Indigenous and community lands", "layer": "landmark-iplc-poly/iplc-poly-pmtiles", "id_prop": "OGC_FID", "name": "{name}", "cells": {"asset": "iplc-poly-hex", "column": "OGC_FID"}, "res": 8, "hint": "Click an Indigenous or community land on the map, from LandMark."},
-      {"id": "ramsar", "label": "Ramsar sites", "singular": "Ramsar site", "plural": "Ramsar sites", "layer": "wetlands-ramsar/ramsar-pmtiles", "id_prop": "ramsarid", "name": "{Site name}", "cells": {"asset": "ramsar-hex", "column": "ramsarid"}, "res": 8, "hint": "Click a Ramsar wetland of international importance on the map."},
-      {"id": "basin", "label": "Basins", "singular": "Basin", "plural": "Basins", "layer": "hydrobasins-v1c/unified-pmtiles", "id_prop": "HYBAS_ID", "name": "Basin {HYBAS_ID}", "cells": {"asset": "levels-h6-hex", "column": "HYBAS_ID"}, "hint": "Click a level 6 basin from HydroBASINS on the map. Its cells are resolution 6, so small basins are approximate."},
-      {"id": "ecoregion", "label": "Ecoregions", "singular": "Ecoregion", "plural": "Ecoregions", "layer": "wwf-ecoregions-2017/ecoregion-pmtiles", "id_prop": "ECO_ID", "name": "{ECO_NAME}", "cells": {"asset": "ecoregion-hex", "column": "ECO_ID"}, "hint": "Click a terrestrial ecoregion on the map, from RESOLVE Ecoregions 2017."},
-      {"id": "marine_ecoregion", "label": "Marine ecoregions", "singular": "Marine ecoregion", "plural": "Marine ecoregions", "layer": "high-seas/meow/ecoregions-pmtiles", "id_prop": "ECO_CODE", "name": "{ECOREGION}", "cells": {"asset": "ecoregions-hex", "column": "ECO_CODE"}, "hint": "Click a marine ecoregion on the map, from Marine Ecoregions of the World."},
-      {"id": "eez", "label": "EEZs", "singular": "Exclusive economic zone", "plural": "Exclusive economic zones", "layer": "high-seas/iho/eez-pmtiles", "id_prop": "MRGID_EEZ", "name": "{GEONAME}", "cells": {"asset": "eez-hex", "column": "MRGID_EEZ"}, "hint": "Click an exclusive economic zone on the map, from Marine Regions."},
+      {"id": "oecm", "label": "OECMs", "singular": "OECM", "plural": "OECMs", "layer": "wdpa/wdoecm-may-2026/wdoecm-pmtiles", "name": "{NAME_ENG}", "res": 8, "hint": "Click an OECM on the map: other effective area-based conservation measures from WD-OECM (May 2026)."},
+      {"id": "indigenous", "label": "Indigenous lands", "singular": "Indigenous or community land", "plural": "Indigenous and community lands", "layer": "indigenous/landmark/iplc-poly/iplc-poly-pmtiles", "name": "{name}", "res": 8, "hint": "Click an Indigenous or community land on the map, from LandMark."},
+      {"id": "ramsar", "label": "Ramsar sites", "singular": "Ramsar site", "plural": "Ramsar sites", "layer": "wetlands/ramsar/ramsar-pmtiles", "name": "{Site name}", "res": 8, "hint": "Click a Ramsar wetland of international importance on the map."},
+      {"id": "basin", "label": "Basins", "singular": "Basin", "plural": "Basins", "layer": "hydrobasins/unified-pmtiles", "name": "Basin {HYBAS_ID}", "hint": "Click a level 6 basin from HydroBASINS on the map. Its cells are resolution 6, so small basins are approximate."},
+      {"id": "ecoregion", "label": "Ecoregions", "singular": "Ecoregion", "plural": "Ecoregions", "layer": "ecoregion/wwf-ecoregions-2017/ecoregion-pmtiles", "name": "{ECO_NAME}", "hint": "Click a terrestrial ecoregion on the map, from RESOLVE Ecoregions 2017."},
+      {"id": "marine_ecoregion", "label": "Marine ecoregions", "singular": "Marine ecoregion", "plural": "Marine ecoregions", "layer": "high-seas/meow/ecoregions-pmtiles", "name": "{ECOREGION}", "hint": "Click a marine ecoregion on the map, from Marine Ecoregions of the World."},
+      {"id": "eez", "label": "EEZs", "singular": "Exclusive economic zone", "plural": "Exclusive economic zones", "layer": "high-seas/iho/eez-pmtiles", "name": "{GEONAME}", "hint": "Click an exclusive economic zone on the map, from Marine Regions."},
       {
         "id": "area",
         "label": "Your area",
