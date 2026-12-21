@@ -26,12 +26,10 @@
   "welcome": {
     "message": "Hi! I can help you explore the spatial and social context of the Kunming-Montreal 30×30 target (Target 3 of the Global Biodiversity Framework). Try asking:",
     "examples": [
-      "What percentage of global land is currently inside a designated protected area?",
-      "How many people live inside existing protected areas?",
-      "Show me protected areas in the Amazon and overlay Indigenous and community lands.",
-      "Which ecoregions are least represented in the current protected-area network?",
-      "Show me species richness for mammals and identify the top 5 protected areas by mean richness.",
-      "Model the habitat suitability of the Iberian lynx under current and 2050 SSP5-8.5 climate and show it with protected areas."
+      "How much of Brazil's land is protected, and how much of it strictly?",
+      "How many people live in Kenya's protected areas?",
+      "Map fishing effort around the Galápagos with its marine protected areas.",
+      "Show me protected areas in the Amazon and overlay Indigenous and community lands."
     ]
   },
   "links": {
