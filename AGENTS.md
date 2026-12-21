@@ -136,7 +136,9 @@ Replace all three occurrences of the SHA in `index.html` (style.css, chat.css, s
 | `llm` | No | object | LLM config for user-provided key mode (see below) |
 | `welcome` | No | object | `{ "message": "...", "examples": ["...", "..."] }` |
 
-> **Security note:** The public MCP server (`https://duckdb-mcp.nrp-nautilus.io/mcp`) is open — no auth token is required or set. The `mcp-data-server` supports optional bearer token auth: if `MCP_AUTH_TOKEN` is set in the server's environment it enforces auth on all requests; if unset, the server is open. The active deployment does not set `MCP_AUTH_TOKEN`, so no token is needed in client apps.
+> **MCP auth:** The shared MCP server (`https://duckdb-mcp.nrp-nautilus.io/mcp`) requires a bearer token and answers HTTP 401 to any request without one. This app never puts the token in the browser. In `k8s/deployment.yaml`, `MCP_AUTH_TOKEN` comes from the Secret `duckdb-mcp-auth`, and nginx attaches it on the same-origin path `/api/mcp`. `MCP_SERVER_URL` points the served `config.json` at that path, and its `mcp_server_url` overrides the `mcp_url` in `layers-input.json`. Never write the token into `layers-input.json`, `index.html` or any other file the page serves.
+>
+> A local copy of the app, such as one served with `python -m http.server`, has no such proxy, so its report sections and chat queries fail with 401. To test a local copy, send its MCP requests to `https://global.nrp-nautilus.io/api/mcp`, for example with a Playwright route.
 
 ### Collection-level fields
 
