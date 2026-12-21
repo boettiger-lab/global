@@ -763,6 +763,21 @@
       ]
     },
     {
+      "collection_id": "dem/copernicus-glo90",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-dem/copernicus-glo90/collection.json",
+      "assets": [
+        {
+          "id": "copernicus-glo90-cog",
+          "display_name": "Elevation",
+          "group": "Terrain",
+          "visible": false,
+          "colormap": "viridis",
+          "rescale": "0,4000",
+          "legend_label": "metres above sea level"
+        }
+      ]
+    },
+    {
       "collection_id": "wetlands/ramsar",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/ramsar/collection.json",
       "assets": [
