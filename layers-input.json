@@ -7,6 +7,7 @@
     "search_box": false
   },
   "sidebar": {},
+  "default_basemap": "satellite",
   "view": {
     "center": [
       0,
@@ -83,7 +84,7 @@
           "id": "wdpa-pmtiles",
           "display_name": "Protected Areas (WDPA)",
           "group": "Protected & Conserved Areas",
-          "visible": true,
+          "visible": false,
           "tooltip_fields": [
             "NAME_ENG",
             "DESIG_ENG",
@@ -103,7 +104,7 @@
           "id": "wdoecm-pmtiles",
           "display_name": "OECMs (WD-OECM)",
           "group": "Protected & Conserved Areas",
-          "visible": true,
+          "visible": false,
           "tooltip_fields": [
             "NAME_ENG",
             "DESIG_ENG",
