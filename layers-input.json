@@ -1246,7 +1246,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.13.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -1261,7 +1261,7 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.13.0/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -1409,14 +1409,14 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.13.0/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.13.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.13.0/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0/core/plugins/uploads.js",
       "options": {}
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.13.0/core/plugins/sdm.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0/core/plugins/sdm.js",
       "options": {
         "methods_url": "https://schmidtdse.github.io/hexsdm/",
         "gbif": {
