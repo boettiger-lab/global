@@ -28,8 +28,10 @@
     "examples": [
       "How much of Brazil's land is protected, and how much of it strictly?",
       "How many people live in Kenya's protected areas?",
-      "Map fishing effort around the Galápagos with its marine protected areas.",
-      "Show me protected areas in the Amazon and overlay Indigenous and community lands."
+      "Chart the number of mammal species in each IUCN Red List category.",
+      "Map GBIF occurrences of the snow leopard alongside its IUCN range.",
+      "Map GBIF records of the hawksbill turtle alongside its IUCN range.",
+      "Map fishing effort around the Galápagos with its marine protected areas."
     ]
   },
   "links": {
@@ -1273,6 +1275,9 @@
           }
         ]
       }
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/charts.js"
     },
     {
       "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/controls.js",
