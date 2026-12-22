@@ -1880,6 +1880,7 @@
           "subtitle": "The score is divided among the threats in the Red List assessment by the population decline expected from each threat's scope and severity.",
           "category": "threat_class",
           "format": "num1",
+          "label_lines": 3,
           "series": [
             {
               "field": "star",
