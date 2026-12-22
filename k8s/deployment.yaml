@@ -36,7 +36,6 @@ spec:
           cp /tmp/repo/notice.html /usr/share/nginx/html/
           cp /tmp/repo/layers-input.json /usr/share/nginx/html/
           cp /tmp/repo/system-prompt.md /usr/share/nginx/html/
-          cp -r /tmp/repo/sdm /usr/share/nginx/html/
           cp -r /tmp/repo/explore /usr/share/nginx/html/
           cp -r /tmp/repo/iucn /usr/share/nginx/html/
           # The shared nginx snippets (glen-ops#340): glen-template's nginx-v5, fetched

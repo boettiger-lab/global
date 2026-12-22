@@ -34,7 +34,6 @@ layers-input.json   ← STAC collections + LLM settings + welcome examples
 system-prompt.md    ← LLM system prompt (30×30 framing + caveats)
 explore/            ← the Species and Region tabs' plugin and region SQL
 iucn/               ← redirect from the retired species explorer
-sdm/                ← species distribution model builder
 k8s/                ← Kubernetes deployment manifests (optional)
 ```
 
