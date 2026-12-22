@@ -48,6 +48,13 @@ data:
         include /etc/nginx/glen/mcp.conf;
         include /etc/nginx/glen/spa.conf;
 
+        # The glen-charts SDM builder at /sdm/ is now part of the map app (GLEN v5's
+        # SDM plugin), so the whole path forwards there.
+        location ~ ^/sdm(/|$) {
+            absolute_redirect off;
+            return 301 /;
+        }
+
         # Reverse proxy to the hexsdm MCP server (sdm-mcp), which requires a
         # bearer token like geo-query. nginx attaches this app's token from
         # SDM_AUTH_TOKEN so the browser never holds it.
