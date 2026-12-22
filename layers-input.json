@@ -28,8 +28,10 @@
     "examples": [
       "How much of Brazil's land is protected, and how much of it strictly?",
       "How many people live in Kenya's protected areas?",
-      "Map fishing effort around the Galápagos with its marine protected areas.",
-      "Show me protected areas in the Amazon and overlay Indigenous and community lands."
+      "Chart the number of mammal species in each IUCN Red List category.",
+      "Map GBIF occurrences of the snow leopard alongside its IUCN range.",
+      "Map GBIF records of the Bornean orangutan alongside its IUCN range.",
+      "Map fishing effort around the Galápagos with its marine protected areas."
     ]
   },
   "links": {
@@ -1260,7 +1262,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -1275,7 +1277,10 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/charts.js"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -1423,14 +1428,14 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/uploads.js",
       "options": {}
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/sdm.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/sdm.js",
       "options": {
         "methods_url": "https://schmidtdse.github.io/hexsdm/",
         "gbif": {
@@ -1706,7 +1711,7 @@
       "id": "protection",
       "label": "Protection",
       "color": "#5b8cc0",
-      "blurb": "How much of the species' range lies in protected areas, and how that compares with the share its range size calls for.",
+      "blurb": "Choosing a species draws its IUCN range on the map. This section reports how much of the range lies in protected areas, and how that compares with the share its range size calls for.",
       "queries": {
         "protection": "WITH {{RANGE_CELLS}}, {{PROTECTED}},\nc AS (SELECT (SELECT km2 FROM tot) AS range_km2,\n             (SELECT count(*) FILTER (lvl = 2) FROM pa) / (SELECT cells FROM tot) AS strict,\n             (SELECT count(*) FILTER (lvl = 1) FROM pa) / (SELECT cells FROM tot) AS other,\n             (SELECT count(*) FROM oe) / (SELECT cells FROM tot) AS oecm),\np AS (SELECT *, strict + other + oecm AS protected, CASE WHEN range_km2 <= 1e4 THEN 1 WHEN range_km2 >= 2.5e6 THEN 0.15 ELSE 1 - (log10(range_km2) - 4) / (log10(2.5e6) - 4) * 0.85 END AS target FROM c)\nSELECT 'Range' AS label, *, 1 - protected AS unprotected, round(100 * least(1, protected / target)) AS score FROM p",
         "by_category": "WITH {{RANGE_CELLS}},\npa AS (SELECT h8, min(CASE IUCN_CAT WHEN 'Ia' THEN 1 WHEN 'Ib' THEN 2 WHEN 'II' THEN 3 WHEN 'III' THEN 4 WHEN 'IV' THEN 5 WHEN 'V' THEN 6 WHEN 'VI' THEN 7 ELSE 8 END) AS k\n       FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve' GROUP BY h8),\noe AS (SELECT DISTINCT h8, 9 AS k FROM read_parquet('{{OECM_HEX}}', hive_partitioning = true)\n       WHERE {{OECM}} = 1 AND {{IN_RANGE}} AND h8 NOT IN (SELECT h8 FROM pa)),\ncls AS (SELECT k FROM pa UNION ALL SELECT k FROM oe)\nSELECT CASE k WHEN 1 THEN 'Ia strict nature reserve' WHEN 2 THEN 'Ib wilderness area' WHEN 3 THEN 'II national park' WHEN 4 THEN 'III natural monument'\n              WHEN 5 THEN 'IV habitat or species management area' WHEN 6 THEN 'V protected landscape or seascape' WHEN 7 THEN 'VI sustainable use area'\n              WHEN 8 THEN 'No IUCN category' ELSE 'OECM' END AS category,\n       count(*) / (SELECT cells FROM tot) AS share\nFROM cls GROUP BY k ORDER BY k"
@@ -1996,7 +2001,7 @@
       "id": "records",
       "label": "Records",
       "color": "#7b4fc9",
-      "blurb": "GBIF occurrence records of the species, from the 2026-09 snapshot.",
+      "blurb": "GBIF occurrence records of the species from the 2026-09 snapshot, drawn on the map with the IUCN range.",
       "queries": {
         "records": "SELECT count(*) AS records, min(\"year\") AS first_year, max(\"year\") AS last_year FROM ({{GBIF_RECORDS}})",
         "by_decade": "SELECT ((\"year\" // 10) * 10)::VARCHAR || 's' AS decade, count(*) AS records FROM ({{GBIF_RECORDS}}) GROUP BY \"year\" // 10 ORDER BY \"year\" // 10",
