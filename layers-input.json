@@ -1500,6 +1500,8 @@
     "HABITAT_MAP": "s3://public-iucn/lumbierres-habitat-2021/fractions/hex/h0=*/data_0.parquet",
     "CROSSWALK": "s3://public-iucn/lumbierres-habitat-2021/crosswalk.parquet",
     "DEM": "s3://public-dem/copernicus-glo90/hex/h0=*/data_0.parquet",
+    "THREATS": "s3://public-iucn/taxonomy/iucn-threats.parquet",
+    "STAR_THREATS": "wt AS (SELECT CASE '{{CAT}}' WHEN 'NT' THEN 1 WHEN 'VU' THEN 2 WHEN 'EN' THEN 3 WHEN 'CR' THEN 4 END AS w),\nlk(sc, sv, dec) AS (VALUES ('whole', 'very rapid declines', 63), ('whole', 'rapid declines', 24), ('whole', 'slow, significant declines', 10), ('whole', 'negligible declines', 1), ('whole', 'causing/could cause fluctuations', 10),\n  ('majority', 'very rapid declines', 52), ('majority', 'rapid declines', 18), ('majority', 'slow, significant declines', 9), ('majority', 'causing/could cause fluctuations', 9),\n  ('minority', 'very rapid declines', 24), ('minority', 'rapid declines', 7), ('minority', 'slow, significant declines', 5), ('minority', 'causing/could cause fluctuations', 5)),\nthr AS (SELECT threat_code, threat_name, coalesce(scope, 'Unknown') AS scope, coalesce(severity, 'Unknown') AS severity, coalesce(timing, 'Unknown') AS timing,\n          CASE WHEN scope ILIKE 'whole%' THEN 'whole' WHEN scope ILIKE 'minority%' THEN 'minority' ELSE 'majority' END AS sc,\n          CASE WHEN lower(severity) IN ('very rapid declines', 'rapid declines', 'slow, significant declines', 'negligible declines', 'no decline', 'causing/could cause fluctuations') THEN lower(severity) ELSE 'slow, significant declines' END AS sv\n        FROM read_parquet('{{THREATS}}') WHERE sis_taxon_id = {{ID}} AND coalesce(timing, '') NOT ILIKE 'past, unlikely%'),\ndec AS (SELECT thr.*, lk.dec FROM thr JOIN lk USING (sc, sv)),\nstar_thr AS (SELECT dec.*, 100 * (SELECT w FROM wt) * dec / sum(dec) OVER () AS star FROM dec WHERE (SELECT w FROM wt) IS NOT NULL)",
     "CLIMATE": "s3://public-bioclimate/chelsa-2-1",
     "RANGE_CELLS": "h0s AS (SELECT DISTINCT h0 FROM read_parquet('{{IUCN_INDEX}}') WHERE id_no = {{ID}}),\nsrc AS (SELECT native_res, h8, h7, h6, h5, h4 FROM read_parquet('{{IUCN_HEX}}', hive_partitioning = true)\n        WHERE h0 IN (SELECT h0 FROM h0s) AND id_no = {{ID}} AND presence IN ({{PRESENCE}}) AND origin IN (1, 2)),\nnr AS (SELECT CASE WHEN min(native_res) >= 8 THEN 8 WHEN min(native_res) >= 6 THEN 6 ELSE 5 END AS r FROM src),\nrng AS (SELECT DISTINCT CASE (SELECT r FROM nr) WHEN 8 THEN h8 WHEN 6 THEN h6 ELSE h5 END AS cell FROM src),\ntot AS (SELECT sum(h3_cell_area(cell, 'km^2')) AS km2, count(*) * pow(7, 8 - (SELECT r FROM nr)) AS cells FROM rng)",
     "IN_RANGE": "h0 IN (SELECT h0 FROM h0s) AND h3_cell_to_parent(h8, (SELECT r FROM nr)) IN (SELECT cell FROM rng)",
@@ -1802,11 +1804,13 @@
       "id": "habitat",
       "label": "Habitat",
       "color": "#1b5e20",
-      "blurb": "The area of habitat within the range, its protection, the STAR threat abatement score, and tree cover loss since 2000.",
+      "blurb": "The area of habitat within the range, its protection, the STAR threat abatement score and its split by threat, and tree cover loss since 2000.",
       "queries": {
         "aoh": "WITH {{RANGE_CELLS}}, {{PROTECTED}},\ntx AS (SELECT habitat_codes,\n              CASE WHEN isnan(try_cast(elevation_lower_m AS DOUBLE)) THEN NULL ELSE try_cast(elevation_lower_m AS DOUBLE) END AS lo,\n              CASE WHEN isnan(try_cast(elevation_upper_m AS DOUBLE)) THEN NULL ELSE try_cast(elevation_upper_m AS DOUBLE) END AS hi,\n              threat_codes\n       FROM read_parquet('{{TAXONOMY}}') WHERE sis_taxon_id = {{ID}}),\ncodes AS (SELECT DISTINCT unnest(habitat_codes) AS code FROM tx),\nxw AS (SELECT * FROM read_parquet('{{CROSSWALK}}') WHERE iucn_habitat_code IN (SELECT code FROM codes)),\ncls AS (SELECT DISTINCT habitat_class FROM xw),\nhab AS (SELECT h9, any_value(h8) AS h8,\n               coalesce(sum(frac) FILTER (habitat_class IN (SELECT habitat_class FROM cls)), 0) AS s\n        FROM read_parquet('{{HABITAT_MAP}}', hive_partitioning = true) WHERE {{IN_RANGE}} GROUP BY h9),\ndem AS (SELECT h9, elevation FROM read_parquet('{{DEM}}', hive_partitioning = true) WHERE {{IN_RANGE}}),\nj AS (SELECT hab.s * h3_cell_area(hab.h9, 'km^2') AS hk,\n             (d.elevation IS NULL OR (((SELECT lo FROM tx) IS NULL OR d.elevation >= (SELECT lo FROM tx))\n                                      AND ((SELECT hi FROM tx) IS NULL OR d.elevation <= (SELECT hi FROM tx)))) AS inband,\n             pa.lvl, oe.h8 IS NOT NULL AS in_oecm\n      FROM hab LEFT JOIN dem d USING (h9) LEFT JOIN pa ON pa.h8 = hab.h8 LEFT JOIN oe ON oe.h8 = hab.h8),\na AS (SELECT coalesce(sum(hk) FILTER (inband), 0) AS aoh_km2,\n             coalesce(sum(hk) FILTER (inband AND lvl = 2), 0) AS strict_km2,\n             coalesce(sum(hk) FILTER (inband AND lvl = 1), 0) AS other_km2,\n             coalesce(sum(hk) FILTER (inband AND lvl IS NULL AND in_oecm), 0) AS oecm_km2 FROM j),\nb AS (SELECT *, aoh_km2 / nullif((SELECT km2 FROM tot), 0) AS of_range,\n             (strict_km2 + other_km2 + oecm_km2) / nullif(aoh_km2, 0) AS protected,\n             strict_km2 / nullif(aoh_km2, 0) AS strict,\n             CASE WHEN aoh_km2 <= 1e4 THEN 1 WHEN aoh_km2 >= 2.5e6 THEN 0.15 ELSE 1 - (log10(aoh_km2) - 4) / (log10(2.5e6) - 4) * 0.85 END AS target,\n             CASE '{{CAT}}' WHEN 'LC' THEN 0 WHEN 'NT' THEN 1 WHEN 'VU' THEN 2 WHEN 'EN' THEN 3 WHEN 'CR' THEN 4 END AS star_weight\n      FROM a)\nSELECT *, round(100 * least(1, protected / target)) AS score,\n       100 * star_weight AS star, 100 * star_weight * protected AS star_protected, 100 * star_weight * (1 - protected) AS star_outside,\n       (SELECT len(threat_codes) FROM tx) AS threats,\n       (SELECT string_agg(DISTINCT iucn_habitat_name, '; ') FROM xw) AS habitats,\n       coalesce(CASE WHEN (SELECT lo FROM tx) IS NULL AND (SELECT hi FROM tx) IS NULL THEN 'none recorded'\n            ELSE coalesce((SELECT lo FROM tx)::INT::VARCHAR, 'any') || ' to ' || coalesce((SELECT hi FROM tx)::INT::VARCHAR, 'any') || ' m' END, '') AS elevation\nFROM b",
         "trees": "WITH {{RANGE_CELLS}},\npa AS (SELECT DISTINCT h8 FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'),\ntc AS (SELECT h8, tree_cover_2000 / 100 * h3_cell_area(h8, 'km^2') AS t, h3_cell_area(h8, 'km^2') AS a\n       FROM read_parquet('{{TREE_COVER}}', hive_partitioning = true) WHERE {{IN_RANGE}}),\nls AS (SELECT h8, frac * h3_cell_area(h8, 'km^2') AS km2 FROM read_parquet('{{TREE_LOSS}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND loss_year BETWEEN 1 AND 25),\ns AS (SELECT (SELECT sum(a) FROM tc) AS land, (SELECT sum(t) FROM tc) AS tree,\n             (SELECT sum(a) FROM tc WHERE h8 IN (SELECT h8 FROM pa)) AS land_pa,\n             (SELECT sum(km2) FROM ls WHERE h8 IN (SELECT h8 FROM pa)) AS loss_pa,\n             (SELECT sum(km2) FROM ls WHERE h8 NOT IN (SELECT h8 FROM pa)) AS loss_out)\nSELECT tree / nullif(land, 0) AS tree_share, tree AS tree_km2,\n       (coalesce(loss_pa, 0) + coalesce(loss_out, 0)) / nullif(land, 0) AS loss_share,\n       coalesce(loss_pa, 0) / nullif(land_pa, 0) AS loss_in, coalesce(loss_out, 0) / nullif(land - land_pa, 0) AS loss_outside\nFROM s",
-        "loss_years": "WITH {{RANGE_CELLS}},\npa AS (SELECT DISTINCT h8 FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'),\nls AS (SELECT h8, loss_year AS y, frac * h3_cell_area(h8, 'km^2') AS km2 FROM read_parquet('{{TREE_LOSS}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND loss_year BETWEEN 1 AND 25)\nSELECT (2000 + y)::VARCHAR AS year, coalesce(sum(km2) FILTER (h8 IN (SELECT h8 FROM pa)), 0) AS inside,\n       coalesce(sum(km2) FILTER (h8 NOT IN (SELECT h8 FROM pa)), 0) AS outside\nFROM ls GROUP BY y ORDER BY y"
+        "loss_years": "WITH {{RANGE_CELLS}},\npa AS (SELECT DISTINCT h8 FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'),\nls AS (SELECT h8, loss_year AS y, frac * h3_cell_area(h8, 'km^2') AS km2 FROM read_parquet('{{TREE_LOSS}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND loss_year BETWEEN 1 AND 25)\nSELECT (2000 + y)::VARCHAR AS year, coalesce(sum(km2) FILTER (h8 IN (SELECT h8 FROM pa)), 0) AS inside,\n       coalesce(sum(km2) FILTER (h8 NOT IN (SELECT h8 FROM pa)), 0) AS outside\nFROM ls GROUP BY y ORDER BY y",
+        "star_classes": "WITH {{STAR_THREATS}},\ncls(code, name) AS (VALUES (1, 'Residential and commercial development'), (2, 'Agriculture and aquaculture'), (3, 'Energy production and mining'), (4, 'Transportation and service corridors'), (5, 'Biological resource use'), (6, 'Human intrusions and disturbance'), (7, 'Natural system modifications'), (8, 'Invasive species, genes and diseases'), (9, 'Pollution'), (10, 'Geological events'), (11, 'Climate change and severe weather'), (12, 'Other threats'))\nSELECT coalesce(cls.name, 'Threat class ' || c) AS threat_class, sum(star) AS star\nFROM (SELECT try_cast(split_part(threat_code, '.', 1) AS INT) AS c, star FROM star_thr) s LEFT JOIN cls ON cls.code = s.c\nGROUP BY ALL ORDER BY star DESC",
+        "star_top": "WITH {{STAR_THREATS}}\nSELECT threat_name AS threat, scope, severity, timing, star FROM star_thr ORDER BY star DESC, threat_code LIMIT 8"
       },
       "cards": [
         {
@@ -1870,6 +1874,33 @@
           "format": "num1"
         },
         {
+          "type": "bar",
+          "query": "star_classes",
+          "title": "STAR by threat class",
+          "subtitle": "The score is divided among the threats in the Red List assessment by the population decline expected from each threat's scope and severity.",
+          "category": "threat_class",
+          "format": "num1",
+          "series": [
+            {
+              "field": "star",
+              "label": "STAR",
+              "color": "#1b5e20"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "star_top",
+          "title": "Threats with the largest STAR shares",
+          "columns": [
+            {"field": "threat", "label": "Threat"},
+            {"field": "scope", "label": "Scope"},
+            {"field": "severity", "label": "Severity"},
+            {"field": "timing", "label": "Timing"},
+            {"field": "star", "label": "STAR", "format": "num1"}
+          ]
+        },
+        {
           "type": "number",
           "query": "trees",
           "field": "tree_share",
@@ -1919,7 +1950,7 @@
           ]
         }
       ],
-      "method": "The area of habitat (Brooks et al. 2019) is the H3 resolution 9 cells of the range whose class on the Lumbierres et al. (2021) habitat map matches the species' IUCN habitat codes through the Lumbierres crosswalk, and whose mean elevation on the Copernicus GLO-90 surface model lies within the assessment's elevation limits (no limit where none is recorded). Its protection is counted as for the range, and its score applies the same target to the area of habitat, which is closer to Map of Life's method. STAR (Mair et al. 2021) is 100 times the species' Red List weight (NT 1, VU 2, EN 3, CR 4; LC 0), spread over its area of habitat and split between protected areas and the rest; it is calculated from Red List data under its non-commercial terms and is not the official STAR layer distributed through IBAT. Tree cover is Hansen Global Forest Change v1.13 on H3 resolution 8: cover in 2000 is canopy area weighted by cover, and loss is the whole area of 30 m pixels that lost canopy, from any cause, without regrowth, so loss is a share of land area, not of tree cover.",
+      "method": "The area of habitat (Brooks et al. 2019) is the H3 resolution 9 cells of the range whose class on the Lumbierres et al. (2021) habitat map matches the species' IUCN habitat codes through the Lumbierres crosswalk, and whose mean elevation on the Copernicus GLO-90 surface model lies within the assessment's elevation limits (no limit where none is recorded). Its protection is counted as for the range, and its score applies the same target to the area of habitat, which is closer to Map of Life's method. STAR (Mair et al. 2021) is 100 times the species' Red List weight (NT 1, VU 2, EN 3, CR 4; LC 0), spread over its area of habitat and split between protected areas and the rest. The score is also divided among the threats in the species' assessment: each threat's share is the population decline expected from its scope and severity (Mair et al. 2021, Supplementary Table 2), over the sum for all the species' threats. Unknown scope counts as Majority and unknown severity as Slow, significant declines, and threats that are past and unlikely to return, or expected to cause no decline, are left out. STAR is calculated from Red List data under its non-commercial terms and is not the official STAR layer distributed through IBAT. Tree cover is Hansen Global Forest Change v1.13 on H3 resolution 8: cover in 2000 is canopy area weighted by cover, and loss is the whole area of 30 m pixels that lost canopy, from any cause, without regrowth, so loss is a share of land area, not of tree cover.",
       "when": {
         "kind": "species"
       }
