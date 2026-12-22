@@ -1262,7 +1262,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -1277,10 +1277,10 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/charts.js"
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/charts.js"
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -1428,14 +1428,14 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/uploads.js",
       "options": {}
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@f2cfdea742a3a8141669d48f18a1db3fee138a13/core/plugins/sdm.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@135d13b8c4d2a35c90797ac3f38f634c90ad8b7b/core/plugins/sdm.js",
       "options": {
         "methods_url": "https://schmidtdse.github.io/hexsdm/",
         "gbif": {
