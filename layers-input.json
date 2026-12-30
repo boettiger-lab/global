@@ -1262,7 +1262,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -1277,10 +1277,10 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/charts.js"
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/charts.js"
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -1428,14 +1428,14 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/uploads.js",
       "options": {}
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@4674af0e0a40b2f862554bbc2981eb98bab20348/core/plugins/sdm.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/sdm.js",
       "options": {
         "methods_url": "https://schmidtdse.github.io/hexsdm/",
         "gbif": {
